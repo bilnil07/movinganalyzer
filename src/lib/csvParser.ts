@@ -1162,25 +1162,32 @@ export function computeBranchSummaries(
   });
 }
 
+function resolveClientAssetUrl(assetPath: string): string {
+  const clean = assetPath.replace(/^\/+/, '');
+  return `./${clean}`;
+}
+
 export async function loadAllDefaultDatasets(): Promise<RawStockRow[]> {
   const fetches: Promise<RawStockRow[]>[] = [];
 
   for (const branch of DEFAULT_BRANCHES) {
     if (branch.julFile) {
+      const julUrl = resolveClientAssetUrl(branch.julFile);
       fetches.push(
-        fetch(branch.julFile)
+        fetch(julUrl)
           .then((res) => {
-            if (!res.ok) throw new Error(`Failed to load ${branch.julFile}`);
+            if (!res.ok) throw new Error(`Failed to load ${julUrl}`);
             return res.text();
           })
           .then((txt) => parsePOSReportCSV(txt, branch.id, '2026-07').rows)
       );
     }
     if (branch.augFile) {
+      const augUrl = resolveClientAssetUrl(branch.augFile);
       fetches.push(
-        fetch(branch.augFile)
+        fetch(augUrl)
           .then((res) => {
-            if (!res.ok) throw new Error(`Failed to load ${branch.augFile}`);
+            if (!res.ok) throw new Error(`Failed to load ${augUrl}`);
             return res.text();
           })
           .then((txt) => parsePOSReportCSV(txt, branch.id, '2026-08').rows)
