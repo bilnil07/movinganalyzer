@@ -1,0 +1,6 @@
+{
+  "name": "Velox Stock Analyzer",
+  "description": "Fast-moving stock velocity analyzer with real-time 1-second charts, threshold alerts, ML trend forecasting, portfolio risk tools, Excel/CSV exports, and automated bot API webhooks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
